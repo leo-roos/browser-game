@@ -86,7 +86,7 @@ export class Enemy {
             this.el.classList = "";
         }
 
-        if (Math.abs(this.x - this.player.x) > Math.abs(this.width - this.player.width)) {
+        if (Math.abs(this.x - this.player.x) > 10) {
             if(this.x > this.player.x) {
                 this.x -= deltaTime * this.speed;
             } else {
@@ -94,7 +94,7 @@ export class Enemy {
             }
         }
 
-        if (Math.abs(this.y - this.player.y) > Math.abs(this.height - this.player.height)) {
+        if (Math.abs(this.y - this.player.y) > 10) {
             if(this.y > this.player.y) {
                 this.y -= deltaTime * this.speed;
             } else {
