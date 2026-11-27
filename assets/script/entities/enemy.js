@@ -30,19 +30,19 @@ export class Enemy {
     #init() {
         this.spawnPosition = Math.floor(Math.random()*4);
         if(this.spawnPosition == 0 || this.spawnPosition == 2) {
-            this.y = Math.random() * this.bottomBound;
+            this.y = Math.random() * this.bottomBound + this.height;
         } else if(this.spawnPosition == 1 || this.spawnPosition == 3) {
-            this.x = Math.random() * this.rightBound;
+            this.x = Math.random() * this.rightBound + this.width;
         }
         
         if(this.spawnPosition == 0) {
-            this.x = 0;
+            this.x = 0 - this.width;
         } else if (this.spawnPosition == 1) {
-            this.y = this.bottomBound - this.height;
+            this.y = this.bottomBound + this.height;
         } else if (this.spawnPosition == 2) {
-            this.x = this.rightBound;
+            this.x = this.rightBound + this.width;
         } else if (this.spawnPosition == 3) {
-            this.y = 0;
+            this.y = 0 - this.height;
         }
 
         let el = document.createElement("div");
@@ -69,16 +69,20 @@ export class Enemy {
             this.el.classList = "";
         }
 
-        if(this.x > this.player.x) {
-            this.x -= deltaTime * this.speed;
-        } else {
-            this.x += deltaTime * this.speed;
+        if (Math.abs(this.x - this.player.x) > Math.abs(this.width - this.player.width)) {
+            if(this.x > this.player.x) {
+                this.x -= deltaTime * this.speed;
+            } else {
+                this.x += deltaTime * this.speed;
+            }
         }
 
-        if(this.y > this.player.y) {
-            this.y -= deltaTime * this.speed;
-        } else {
-            this.y += deltaTime * this.speed;
+        if (Math.abs(this.y - this.player.y) > Math.abs(this.height - this.player.height)) {
+            if(this.y > this.player.y) {
+                this.y -= deltaTime * this.speed;
+            } else {
+                this.y += deltaTime * this.speed;
+            }
         }
     }
 

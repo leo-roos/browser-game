@@ -41,6 +41,7 @@ export class Player {
         el.style.left = this.x + "px";
         el.style.width = this.width + "px";
         el.style.height = this.height + "px";
+        el.classList = "sprite";
         this.targetEl.append(el);
         return el;
     }

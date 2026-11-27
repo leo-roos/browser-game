@@ -31,16 +31,16 @@ export class CollisionManager {
             if (this.isCollsion(this.player, this.enemyManager.enemies[x])) {
                 this.player.die();
             }
-            if ((this.enemyManager.enemies[x].y + this.enemyManager.enemies[x].width) > this.bottomBound) {
-                this.enemyManager.enemies[x].kill();
-                this.enemyManager.enemies.splice(x, 1);
-                continue;
-            }
-            if ((this.enemyManager.enemies[x].x + this.enemyManager.enemies[x].width) > this.rightBound) {
-                this.enemyManager.enemies[x].x = this.rightBound - this.enemyManager.enemies[x].width;
-            } else if (this.enemyManager.enemies[x].x < this.leftBound) {
-                this.enemyManager.enemies[x].x = this.leftBound;
-            }
+            // if ((this.enemyManager.enemies[x].y + this.enemyManager.enemies[x].width) > this.bottomBound) {
+            //     this.enemyManager.enemies[x].kill();
+            //     this.enemyManager.enemies.splice(x, 1);
+            //     continue;
+            // }
+            // if ((this.enemyManager.enemies[x].x + this.enemyManager.enemies[x].width) > this.rightBound) {
+            //     this.enemyManager.enemies[x].x = this.rightBound - this.enemyManager.enemies[x].width;
+            // } else if (this.enemyManager.enemies[x].x < this.leftBound) {
+            //     this.enemyManager.enemies[x].x = this.leftBound;
+            // }
 
             for (let y = this.player.weapon.bullets.length - 1; y >= 0; y--) {
                 if (!this.enemyManager.enemies[x]) return;

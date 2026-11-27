@@ -19,6 +19,7 @@ export class Bullet {
     #init() {
         let el = document.createElement("div");
         el.classList.add("bullet");
+        el.classList.add("sprite");
         el.style.left = this.x + "px";
         el.style.top = this.y + "px";
         el.style.width = this.width + "px";
