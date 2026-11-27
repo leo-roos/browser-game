@@ -17,12 +17,15 @@ export class Weapon{
 
         this.recoil = 400;
 
+        this.leftBound = 0;
+        this.topBound = 0;
+
         this.el = this.#init();
     }
 
     updateBound(bottomBound, rightBound) {
-        this.bottomBound = bottomBound - this.height;
-        this.rightBound = rightBound - this.width;
+        this.bottomBound = bottomBound;
+        this.rightBound = rightBound;
     }
 
     #init() {
@@ -60,7 +63,7 @@ export class Weapon{
         this.el.style.top = this.y + "px";
         for (let x = this.bullets.length - 1; x >= 0; x--) {
             this.bullets[x].draw();
-            if (this.bullets[x].x > (this.rightBound - this.bullets[x].width) || this.bullets[x].y < this.topBound) {
+            if (this.bullets[x].x < this.leftBound || this.bullets[x].x > (this.rightBound + this.bullets[x].width) || this.bullets[x].y < this.topBound || this.bullets[x].y > this.bottomBound) {
                 this.bullets[x].delete();
                 this.bullets.splice(x, 1);
                 return;
