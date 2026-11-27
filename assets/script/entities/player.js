@@ -55,10 +55,10 @@ export class Player {
 
     update(deltaTime) {
         if (!this.alive) return;
-        if (this.input.keys.ArrowLeft || this.input.keys.a) {
+        if (this.input.keys.a) {
             this.x -= deltaTime * this.speed;
         }
-        if (this.input.keys.ArrowRight || this.input.keys.d) {
+        if (this.input.keys.d) {
             this.x += deltaTime * this.speed;
         }
         if (this.input.keys.ArrowUp || this.input.keys.w) {
@@ -102,7 +102,7 @@ export class Player {
         const spriteAngleDeg = spriteAngleRad * (180 / Math.PI);
 
         this.el.style.transform = `rotate(${spriteAngleDeg}deg)`;
-        this.weapon.el.style.transform = `rotate(${spriteAngleDeg}deg)`;
+        // this.weapon.el.style.transform = `rotate(${spriteAngleDeg}deg)`;
 
         this.weapon.update(deltaTime);
     }
