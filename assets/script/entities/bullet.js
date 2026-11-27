@@ -4,9 +4,9 @@ export class Bullet {
         this.player = player;
         this.weapon = weapon;
 
-        this.width = 3;
+        this.width = 10;
         this.height = 50;
-        this.x = this.weapon.x + this.weapon.width / 2;
+        this.x = this.weapon.x + (this.weapon.width / 2) + this.width / 2;
         this.y = this.weapon.y;
         this.speed = 750;
 

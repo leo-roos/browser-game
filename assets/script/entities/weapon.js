@@ -6,8 +6,8 @@ export class Weapon{
         this.player = player;
         this.bullets = [];
 
-        this.width = 25;
-        this.height = 25;
+        this.width = this.player.width;
+        this.height = this.player.height;
         this.x = this.player.x;
         this.y = this.player.y;
 
@@ -47,8 +47,9 @@ export class Weapon{
     update(deltaTime) {
         this.shootTimer += deltaTime;
         this.x = this.player.x;
+        this.y = this.player.y;
         // this.y = this.player.y - 75;
-        this.y = this.player.y - (this.player.height/2);
+        // this.y = this.player.y - (this.player.height/2);
         this.bullets.forEach(bullet => {
             bullet.update(deltaTime);
         });

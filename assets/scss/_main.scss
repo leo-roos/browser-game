@@ -17,7 +17,6 @@ html, body, #game {
         display: block;
         height: 50px;
         width: 50px;
-        background-image: url(./images/icon_bucket.png);
         // background-color: red;;
     }
 
@@ -26,11 +25,11 @@ html, body, #game {
         display: block;
         height: 50px;
         width: 50px;
-        background-image: url(./images/icon_bucket_red.png);
         // background-color: rgb(221, 193, 193);
     }
 
     #player, #dead {
+        background-image: url(./images/player/fries-box.png);
         background-repeat: no-repeat;
         background-position: center;
         background-size: contain;
@@ -65,7 +64,11 @@ html, body, #game {
         position: absolute;
         display: block;
         height: 50px;
-        width: 5px;
-        background-color: rgb(217, 255, 0);
+        width: 10px;
+        // background-color: rgb(217, 255, 0);
+        background-image: url(./images/player/fry.png);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
     }
 }

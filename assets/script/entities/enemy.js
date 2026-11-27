@@ -2,7 +2,7 @@ export class Enemy {
     constructor(targetEl, player, bottomBound, rightBound) {
         this.targetEl = targetEl;
         this.player = player;
-        this.x = Math.random() * window.innerWidth;
+        this.x = 0;
         this.y = 0;
         this.width = 50;
         this.height = 50;
@@ -29,17 +29,19 @@ export class Enemy {
 
     #init() {
         this.spawnPosition = Math.floor(Math.random()*4);
+        if(this.spawnPosition == 0 || this.spawnPosition == 2) {
+            this.y = Math.random() * this.bottomBound;
+        } else if(this.spawnPosition == 1 || this.spawnPosition == 3) {
+            this.x = Math.random() * this.rightBound;
+        }
+        
         if(this.spawnPosition == 0) {
             this.x = 0;
-            this.y = Math.random() * this.bottomBound;
         } else if (this.spawnPosition == 1) {
-            this.x = Math.random() * this.rightBound;
             this.y = this.bottomBound - this.height;
         } else if (this.spawnPosition == 2) {
             this.x = this.rightBound;
-            this.y = Math.random() * this.bottomBound;
         } else if (this.spawnPosition == 3) {
-            this.x = Math.random() * this.rightBound;
             this.y = 0;
         }
 
@@ -59,9 +61,9 @@ export class Enemy {
 
     update(deltaTime) {
         const distancePlayer = Math.hypot(this.x - this.player.x, this.y - this.player.y);
-        if (distancePlayer < 100) {
+        if (distancePlayer < this.player.width * 2.0) {
             this.el.classList = "close";
-        } else if (distancePlayer < 250) {
+        } else if (distancePlayer < this.player.width * 3.5) {
             this.el.classList = "nearby";
         } else {
             this.el.classList = "";

@@ -6,8 +6,8 @@ export class Player {
         this.input = input;
         this.x = window.innerWidth / 2;
         this.y = window.innerHeight - 200;
-        this.width = 25;
-        this.height = 25;
+        this.width = 75;
+        this.height = 100;
         this.leftBound = 0;
         this.rightBound = rightBound - this.width;
         this.topBound = 0;
@@ -94,6 +94,20 @@ export class Player {
         } else if (this.y <= this.topBound) {
             this.y = this.topBound;
         }
+
+        const dX = this.mouseX - this.x;
+        const dY = (this.mouseY - this.y);
+        const dZ = Math.sqrt(dX ** 2 + dY ** 2);
+
+        const xRad = dX / dZ;
+        const yRad = dY / dZ;
+        const moveAngleRad = Math.atan2(yRad, xRad);
+        const spriteAngleRad = moveAngleRad + Math.PI / 2;
+        const spriteAngleDeg = spriteAngleRad * (180 / Math.PI);
+
+        this.el.style.transform = `rotate(${spriteAngleDeg}deg)`;
+        this.weapon.el.style.transform = `rotate(${spriteAngleDeg}deg)`;
+
         this.weapon.update(deltaTime);
     }
 
