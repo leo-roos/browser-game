@@ -1,16 +1,24 @@
 export class Enemy {
-    constructor(targetEl, player, bottomBound, rightBound) {
+    constructor(targetEl, player, isBoss = false, bottomBound, rightBound) {
         this.targetEl = targetEl;
         this.player = player;
         this.x = 0;
         this.y = 0;
         this.width = 50;
         this.height = 50;
-        this.speed = 150; 
+        this.speed = 150;
+        this.health = 1;
+        this.isBoss = isBoss;
 
-        this.margin = 50 + Math.floor(Math.random() * 50);
+        if (this.isBoss) {
+            this.width = 100;
+            this.height = 100;
+            this.speed = 50;
+            this.health = 5;
+        }
+        this.maxHealth = this.health;
 
-        console.log(bottomBound, rightBound)
+        // this.margin = 50 + Math.floor(Math.random() * 50);
 
         this.bottomBound = bottomBound;
         this.rightBound = rightBound;
@@ -51,12 +59,21 @@ export class Enemy {
         el.style.left = this.x + "px";
         el.style.width = this.width + "px";
         el.style.height = this.height + "px";
+        if (this.maxHealth > 1) {
+            el.innerHTML = `<div id="health">${this.health}/${this.maxHealth}</div>`;
+            this.healthEl = el.querySelector("#health");
+        }
+        el.style.zIndex = this.maxHealth;
+
         this.targetEl.append(el);
         return el;
     }
 
     kill() {
-        this.el.remove();
+        this.health--;
+        if (this.health <= 0) {
+            this.el.remove();
+        }
     }
 
     update(deltaTime) {
@@ -89,5 +106,11 @@ export class Enemy {
     draw() {
         this.el.style.top = this.y + "px";
         this.el.style.left = this.x + "px";
+
+        if (this.maxHealth > 1) {
+            this.healthEl.innerHTML = `
+                ${this.health}/${this.maxHealth}
+            `;
+        }
     }
 }

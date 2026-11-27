@@ -2,6 +2,7 @@ import { Player } from "../entities/player.js";
 import { InputManager } from "../input.js";
 import { CollisionManager } from "./CollisionManager.js";
 import { EnemyManager } from "./EnemyManager.js";
+import { ScoreManager } from "./ScoreManager.js";
 export class GameManager {
     constructor(targetEl) {
         this.input = new InputManager();
@@ -18,14 +19,21 @@ export class GameManager {
         this.mouseY = 0;
         this.#init();
 
-        this.player = new Player(targetEl, this.input, this.bottomBound, this.rightBound);
-        this.enemyManager = new EnemyManager(targetEl, this.player, this.bottomBound, this.rightBound);
-        this.collisionManager = new CollisionManager(targetEl, this.player, this.enemyManager, this.bottomBound, this.rightBound)
+        this.scoreManager = new ScoreManager(targetEl);
+        this.player = new Player(targetEl, this.input, this.bottomBound, this.rightBound, this);
+        this.enemyManager = new EnemyManager(targetEl, this.player, this.scoreManager, this.bottomBound, this.rightBound);
+        this.collisionManager = new CollisionManager(targetEl, this.player, this.enemyManager, this.bottomBound, this.rightBound);
         this.updateBound(this.bottomBound, this.rightBound);
+
+        this.scoreManager.enemyManager = this.enemyManager;
     }
 
     #init() {
         this.start();
+    }
+
+    die() {
+        this.isRunning = false;        
     }
 
     start() {
@@ -58,16 +66,15 @@ export class GameManager {
     }
 
     update(deltaTime) {
+        this.scoreManager.update(deltaTime);
         this.player.update(deltaTime);
         this.enemyManager.update(deltaTime);
         this.collisionManager.checkCollision();
     }
 
     draw() {
+        this.scoreManager.draw();
         this.player.draw();
         this.enemyManager.draw();
     }
-
-
 }
-

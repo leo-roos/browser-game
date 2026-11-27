@@ -1,22 +1,34 @@
 import { Enemy } from "../entities/enemy.js";
 
 export class EnemyManager {
-    constructor(targetEl, player, bottomBound, rightBound) {
+    constructor(targetEl, player, scoreManager, bottomBound, rightBound) {
         this.targetEl = targetEl;
         this.player = player;
         this.enemies = [];
         this.spawnTimer = 0.40;
         this.spawnCounter = 0;
+        this.scoreManager = scoreManager;
+
+        this.bossNeeded = 10;
+        this.bossAmount = 0;
 
         this.bottomBound = bottomBound;
         this.rightBound = rightBound;
     }
 
+    addKill() {
+        this.bossAmount += 1;
+        if (this.bossAmount >= this.bossNeeded) {
+            this.bossAmount = 0;
+
+            let e = new Enemy(this.targetEl, this.player, true, this.bottomBound, this.rightBound);
+            this.enemies.push(e);
+        }
+    }
+
     updateBound(bottomBound, rightBound) {
         this.bottomBound = bottomBound;
         this.rightBound = rightBound;
-        console.log(bottomBound, rightBound)
-
 
         this.enemies.forEach(enemy => {
             enemy.updateBound(bottomBound, rightBound);
@@ -24,7 +36,7 @@ export class EnemyManager {
     }
 
     spawnEnemy() {
-        let e = new Enemy(this.targetEl, this.player, this.bottomBound, this.rightBound);
+        let e = new Enemy(this.targetEl, this.player, false, this.bottomBound, this.rightBound);
         this.enemies.push(e);
     }
 
@@ -37,6 +49,12 @@ export class EnemyManager {
         }
         for (let x = this.enemies.length - 1; x >= 0; x--) {
             this.enemies[x].update(deltaTime);
+            if (this.enemies[x].health <= 0) {
+                this.enemies.splice(x, 1);
+
+                this.addKill();
+                this.scoreManager.addKill();
+            }
         }
     }
 

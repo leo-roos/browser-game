@@ -1,7 +1,7 @@
 import { Weapon } from "./weapon.js";
 
 export class Player {
-    constructor(targetEl, input, bottomBound, rightBound) {
+    constructor(targetEl, input, bottomBound, rightBound, gameManager) {
         this.targetEl = targetEl;
         this.input = input;
         this.x = window.innerWidth / 2;
@@ -12,6 +12,7 @@ export class Player {
         this.rightBound = rightBound - this.width;
         this.topBound = 0;
         this.bottomBound = bottomBound;
+        this.gameManager = gameManager;
 
         this.mouseX = 0;
         this.mouseY = 0;
@@ -45,17 +46,11 @@ export class Player {
         this.targetEl.append(el);
         return el;
     }
-    
-    #getAngleDegrees(x1, y1, x2, y2) {
-        const radians = Math.atan2(y2 - y1, x2 - x1);
-        let degrees = radians * (180 / Math.PI);
-        
-        return degrees;
-    }
 
     die() {
         this.alive = false;
         this.el.setAttribute("id", "dead");
+        this.gameManager.die();
     }
 
     update(deltaTime) {

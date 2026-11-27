@@ -29,7 +29,7 @@ export class CollisionManager {
     checkCollision() {
         for (let x = this.enemyManager.enemies.length - 1; x >= 0; x--) {
             if (this.isCollsion(this.player, this.enemyManager.enemies[x])) {
-                this.player.die();
+                // this.player.die();
             }
             // if ((this.enemyManager.enemies[x].y + this.enemyManager.enemies[x].width) > this.bottomBound) {
             //     this.enemyManager.enemies[x].kill();
@@ -46,7 +46,6 @@ export class CollisionManager {
                 if (!this.enemyManager.enemies[x]) return;
                 if (this.isCollsion(this.player.weapon.bullets[y], this.enemyManager.enemies[x])) {
                     this.enemyManager.enemies[x].kill();
-                    this.enemyManager.enemies.splice(x, 1);
                     this.player.weapon.bullets[y].delete();
                     this.player.weapon.bullets.splice(y, 1);
                     continue;

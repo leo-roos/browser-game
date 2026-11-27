@@ -9,6 +9,11 @@ html, body, #game {
   position: relative;
   overflow: hidden;
   overflow-y: hidden;
+  color: #fff;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", sans-serif;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
 }
 #game .sprite {
   background-repeat: no-repeat;
@@ -32,7 +37,6 @@ html, body, #game {
 }
 #game #enemy {
   position: absolute;
-  display: block;
   height: 50px;
   width: 50px;
   background-color: rgb(0, 255, 47);
@@ -42,6 +46,15 @@ html, body, #game {
 }
 #game #enemy.nearby {
   background-color: rgb(255, 123, 0);
+}
+#game #enemy {
+  transition: background-color 0.25s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#game #enemy #health {
+  color: #fff;
 }
 #game #weapon {
   position: absolute;
@@ -55,4 +68,18 @@ html, body, #game {
   height: 50px;
   width: 10px;
   background-image: url(./images/player/fry.png);
+}
+#game #scoring {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  z-index: 999;
+  font-size: 16px;
+  font-weight: 600;
 }/*# sourceMappingURL=style.css.map */
