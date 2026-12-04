@@ -97,25 +97,6 @@ export class Enemy {
 
         this.x += xRad * deltaTime * this.speed;
         this.y += yRad * deltaTime * this.speed;
-        
-        // this.x -= Math.cos(enemyAngleRad) * deltaTime * this.speed;
-        // this.y -= Math.sin(enemyAngleRad) * deltaTime * this.speed;
-
-        // if (Math.abs(this.x - this.player.x) > 10) {
-        //     if(this.x > this.player.x) {
-        //         this.x -= deltaTime * this.speed;
-        //     } else {
-        //         this.x += deltaTime * this.speed;
-        //     }
-        // }
-
-        // if (Math.abs(this.y - this.player.y) > 10) {
-        //     if(this.y > this.player.y) {
-        //         this.y -= deltaTime * this.speed;
-        //     } else {
-        //         this.y += deltaTime * this.speed;
-        //     }
-        // }
     }
 
     draw() {
@@ -123,9 +104,7 @@ export class Enemy {
         this.el.style.left = this.x + "px";
 
         if (this.maxHealth > 1) {
-            this.healthEl.innerHTML = `
-                ${this.health}/${this.maxHealth}
-            `;
+            this.healthEl.innerHTML = `${this.health}/${this.maxHealth}`;
         }
     }
 }
