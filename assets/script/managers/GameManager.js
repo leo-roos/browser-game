@@ -2,6 +2,7 @@ import { Player } from "../entities/player.js";
 import { InputManager } from "../input.js";
 import { CollisionManager } from "./CollisionManager.js";
 import { EnemyManager } from "./EnemyManager.js";
+import { LoseManager } from "./LoseManager.js";
 import { ScoreManager } from "./ScoreManager.js";
 export class GameManager {
     constructor(targetEl) {
@@ -26,6 +27,7 @@ export class GameManager {
         this.updateBound(this.bottomBound, this.rightBound);
 
         this.scoreManager.enemyManager = this.enemyManager;
+        this.loseManager = new LoseManager(this.targetEl, this)
     }
 
     #init() {
@@ -33,7 +35,8 @@ export class GameManager {
     }
 
     die() {
-        this.isRunning = false;        
+        this.isRunning = false;
+
     }
 
     start() {
