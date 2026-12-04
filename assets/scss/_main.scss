@@ -16,6 +16,10 @@ html, body, #game {
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', sans-serif;
     user-select: none;
 
+    * {
+        box-sizing: border-box;
+    }
+
     .sprite {
         background-repeat: no-repeat;
         background-position: center;
@@ -73,7 +77,7 @@ html, body, #game {
         display: block;
         height: 50px;
         width: 50px;
-        background-color: rgb(31, 192, 60);
+        // background-color: rgb(31, 192, 60);
     }
 
     .bullet {
@@ -101,5 +105,43 @@ html, body, #game {
 
         font-size: 16px;
         font-weight: 600;
+    }
+
+    #controls {
+        display: flex;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        align-items: end;
+        justify-content: start;
+        padding: 10px;
+
+        z-index: 999;
+
+        font-size: 16px;
+        font-weight: 600;
+
+        .control {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            align-items: center;
+            border: 1px solid transparent;
+            padding: 5px;
+            .key {
+                background-color: #575454a4;
+                padding: 5px 10px;
+                border-radius: 5px;
+                transition:  background-color .15s ease-in-out;
+            }
+            &.active {
+                .key {
+                    background-color: #575454;
+                }
+            }
+        }
     }
 }

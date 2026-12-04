@@ -15,6 +15,9 @@ html, body, #game {
      -moz-user-select: none;
           user-select: none;
 }
+#game * {
+  box-sizing: border-box;
+}
 #game .sprite {
   background-repeat: no-repeat;
   background-position: center;
@@ -61,7 +64,6 @@ html, body, #game {
   display: block;
   height: 50px;
   width: 50px;
-  background-color: rgb(31, 192, 60);
 }
 #game .bullet {
   position: absolute;
@@ -83,4 +85,35 @@ html, body, #game {
   z-index: 999;
   font-size: 16px;
   font-weight: 600;
+}
+#game #controls {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  flex-direction: column;
+  align-items: end;
+  justify-content: start;
+  padding: 10px;
+  z-index: 999;
+  font-size: 16px;
+  font-weight: 600;
+}
+#game #controls .control {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid transparent;
+  padding: 5px;
+}
+#game #controls .control .key {
+  background-color: rgba(87, 84, 84, 0.6431372549);
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: background-color 0.15s ease-in-out;
+}
+#game #controls .control.active .key {
+  background-color: #575454;
 }/*# sourceMappingURL=style.css.map */

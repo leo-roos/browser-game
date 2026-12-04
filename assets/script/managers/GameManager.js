@@ -5,7 +5,7 @@ import { EnemyManager } from "./EnemyManager.js";
 import { ScoreManager } from "./ScoreManager.js";
 export class GameManager {
     constructor(targetEl) {
-        this.input = new InputManager();
+        this.input = new InputManager(targetEl);
         this.targetEl = targetEl;
         this.deltaTime = 0;
         this.lastTime = 0;

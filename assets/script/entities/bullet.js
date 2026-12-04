@@ -39,8 +39,8 @@ export class Bullet {
     }
 
     update(deltaTime) {
-        this.y -= deltaTime * this.speed * (this.yRad);
-        this.x += deltaTime * this.speed * (this.xRad);
+        this.x += this.xRad * deltaTime * this.speed;
+        this.y -= this.yRad * deltaTime * this.speed;
     }
 
     draw() {

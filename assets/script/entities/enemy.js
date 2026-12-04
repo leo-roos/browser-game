@@ -53,6 +53,9 @@ export class Enemy {
             this.y = 0 - this.height;
         }
 
+        // this.y = 281;
+        // this.x = 226;
+
         let el = document.createElement("div");
         el.id = "enemy";
         el.style.top = this.y + "px";
@@ -85,22 +88,34 @@ export class Enemy {
         } else {
             this.el.classList = "";
         }
+        const dX = this.player.x - this.x;
+        const dY = this.player.y - this.y;
+        const dZ = Math.sqrt(dX ** 2 + dY ** 2);
 
-        if (Math.abs(this.x - this.player.x) > 10) {
-            if(this.x > this.player.x) {
-                this.x -= deltaTime * this.speed;
-            } else {
-                this.x += deltaTime * this.speed;
-            }
-        }
+        const xRad = dX / dZ;
+        const yRad = dY / dZ;
 
-        if (Math.abs(this.y - this.player.y) > 10) {
-            if(this.y > this.player.y) {
-                this.y -= deltaTime * this.speed;
-            } else {
-                this.y += deltaTime * this.speed;
-            }
-        }
+        this.x += xRad * deltaTime * this.speed;
+        this.y += yRad * deltaTime * this.speed;
+        
+        // this.x -= Math.cos(enemyAngleRad) * deltaTime * this.speed;
+        // this.y -= Math.sin(enemyAngleRad) * deltaTime * this.speed;
+
+        // if (Math.abs(this.x - this.player.x) > 10) {
+        //     if(this.x > this.player.x) {
+        //         this.x -= deltaTime * this.speed;
+        //     } else {
+        //         this.x += deltaTime * this.speed;
+        //     }
+        // }
+
+        // if (Math.abs(this.y - this.player.y) > 10) {
+        //     if(this.y > this.player.y) {
+        //         this.y -= deltaTime * this.speed;
+        //     } else {
+        //         this.y += deltaTime * this.speed;
+        //     }
+        // }
     }
 
     draw() {

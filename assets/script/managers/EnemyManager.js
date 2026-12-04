@@ -14,6 +14,7 @@ export class EnemyManager {
 
         this.bottomBound = bottomBound;
         this.rightBound = rightBound;
+        // this.spawnEnemy();
     }
 
     addKill() {

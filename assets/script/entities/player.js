@@ -67,7 +67,7 @@ export class Player {
         if (this.input.keys.ArrowDown || this.input.keys.s) {
             this.y += deltaTime * this.speed * this.verticalSpeed;
         }
-        if (this.input.keys[" "] && this.weapon.shootTimer > this.weapon.shootCooldown) {
+        if ((this.input.keys[" "] || this.input.keys["leftclick"]) && this.weapon.shootTimer > this.weapon.shootCooldown) {
             const dX = this.mouseX - this.weapon.x;
             const dY = -(this.mouseY - this.weapon.y);
             const dZ = Math.sqrt(dX ** 2 + dY ** 2);
@@ -76,8 +76,8 @@ export class Player {
             const yRad = dY / dZ;
 
             this.weapon.shoot(xRad, yRad);
-            this.x -= deltaTime * this.weapon.recoil * (xRad);
-            this.y += deltaTime * this.weapon.recoil * (yRad);
+            this.x -= xRad * deltaTime * this.weapon.recoil;
+            this.y += yRad * deltaTime * this.weapon.recoil;
         }
 
         if (this.x >= this.rightBound) {
