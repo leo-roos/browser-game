@@ -64,7 +64,6 @@ html, body, #game {
   display: block;
   height: 50px;
   width: 50px;
-  background-color: rgb(31, 192, 60);
 }
 #game .bullet {
   position: absolute;

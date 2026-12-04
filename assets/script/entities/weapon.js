@@ -21,7 +21,7 @@ export class Weapon{
         this.topBound = 0;
 
         this.currentAngle = 0;
-        this.rotationSpeed = 150;
+        this.rotationSpeed = 200;
 
         this.el = this.#init();
     }
@@ -42,9 +42,9 @@ export class Weapon{
         return el;
     }
 
-    shoot(xAngle, yAngle) {
+    shoot() {
         if (this.shootTimer > this.shootCooldown) {
-            let b = new Bullet(this.targetEl, this.player, this, xAngle, yAngle);
+            let b = new Bullet(this.targetEl, this.player, this, this.currentAngle);
             this.bullets.push(b);
             this.shootTimer = 0;
         }
@@ -79,7 +79,7 @@ export class Weapon{
     draw() {
         this.el.style.left = this.x + "px";
         this.el.style.top = this.y + "px";
-        this.el.style.transform = `rotate(${-this.currentAngle}deg)`;
+        this.el.style.transform = `rotate(${360 - this.currentAngle + 90}deg)`;
         
         for (let x = this.bullets.length - 1; x >= 0; x--) {
             this.bullets[x].draw();

@@ -15,17 +15,19 @@ export class InputManager {
             {
                 name: "shoot",
                 label: "Shoot",
-                keyLabel: "Space / L-click",
+                keyLabel: "F",
                 keys: [
-                    " ", "leftclick"
+                    " ", "f", "leftclick"
                 ],
                 active: false
             },
             {
-                name: "aim",
-                label: "Aim",
-                keyLabel: "Mouse",
-                keys: [],
+                name: "rotate",
+                label: "Rotate (aim)",
+                keyLabel: "L & R Arrow",
+                keys: [
+                    "ArrowLeft", "ArrowRight"
+                ],
                 active: false
             },
         ];

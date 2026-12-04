@@ -14,7 +14,6 @@ export class EnemyManager {
 
         this.bottomBound = bottomBound;
         this.rightBound = rightBound;
-        this.spawnEnemy();
     }
 
     addKill() {
@@ -45,7 +44,7 @@ export class EnemyManager {
         if (!this.player.alive) return;
         this.spawnCounter += deltaTime;
         if (this.spawnCounter > this.spawnTimer) {
-            // this.spawnEnemy();
+            this.spawnEnemy();
             this.spawnCounter = 0;
         }
         for (let x = this.enemies.length - 1; x >= 0; x--) {

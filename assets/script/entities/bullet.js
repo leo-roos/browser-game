@@ -1,18 +1,23 @@
 export class Bullet {
-    constructor(targetEl, player, weapon, xRad, yRad) {
+    constructor(targetEl, player, weapon, shootAngle) {
         this.targetEl = targetEl;
         this.player = player;
         this.weapon = weapon;
+        this.shootAngle = shootAngle;
+        this.radians = this.shootAngle * (Math.PI / 180);
+        this.cos = Math.cos(this.radians);
+        this.sin = Math.sin(this.radians);
 
         this.width = 10;
         this.height = 50;
-        this.x = this.weapon.x + (this.weapon.width / 2) + this.width / 2;
-        this.y = this.weapon.y;
+
+        const weaponCenterX = this.weapon.x + (this.weapon.width / 2);
+        const weaponCenterY = this.weapon.y + (this.weapon.height / 2);
+        this.x = weaponCenterX - (this.width / 2);
+        this.y = weaponCenterY - (this.height / 2);
+
         this.speed = 750;
-
-        this.xRad = xRad,
-        this.yRad = yRad,
-
+        
         this.el = this.#init();
     }
 
@@ -24,12 +29,7 @@ export class Bullet {
         el.style.top = this.y + "px";
         el.style.width = this.width + "px";
         el.style.height = this.height + "px";
-
-        const moveAngleRad = Math.atan2(this.yRad, this.xRad);
-        const weaponAngleRad = moveAngleRad + Math.PI / 2;
-        const weaponAngleDeg = weaponAngleRad * (180 / Math.PI);
-
-        el.style.transform = `rotate(${-weaponAngleDeg}deg)`;
+        el.style.transform = `rotate(${360 - this.shootAngle + 90}deg)`;
         this.targetEl.append(el);
         return el;
     }
@@ -39,8 +39,8 @@ export class Bullet {
     }
 
     update(deltaTime) {
-        this.x += this.xRad * deltaTime * this.speed;
-        this.y -= this.yRad * deltaTime * this.speed;
+        this.x += this.cos * deltaTime * this.speed;
+        this.y -= this.sin * deltaTime * this.speed;
     }
 
     draw() {

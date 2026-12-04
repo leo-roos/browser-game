@@ -67,17 +67,17 @@ export class Player {
         if (this.input.keys.ArrowDown || this.input.keys.s) {
             this.y += deltaTime * this.speed * this.verticalSpeed;
         }
-        if ((this.input.keys[" "] || this.input.keys["leftclick"]) && this.weapon.shootTimer > this.weapon.shootCooldown) {
-            const dX = this.mouseX - this.weapon.x;
-            const dY = -(this.mouseY - this.weapon.y);
-            const dZ = Math.sqrt(dX ** 2 + dY ** 2);
+        if ((this.input.keys[" "] || this.input.keys["f"] || this.input.keys["leftclick"]) && this.weapon.shootTimer > this.weapon.shootCooldown) {
+            // const dX = this.mouseX - this.weapon.x;
+            // const dY = -(this.mouseY - this.weapon.y);
+            // const dZ = Math.sqrt(dX ** 2 + dY ** 2);
 
-            const xRad = dX / dZ;
-            const yRad = dY / dZ;
+            // const xRad = dX / dZ;
+            // const yRad = dY / dZ;
 
-            this.weapon.shoot(xRad, yRad);
-            this.x -= xRad * deltaTime * this.weapon.recoil;
-            this.y += yRad * deltaTime * this.weapon.recoil;
+            this.weapon.shoot();
+            // this.x -= xRad * deltaTime * this.weapon.recoil;
+            // this.y += yRad * deltaTime * this.weapon.recoil;
         }
 
         if (this.x >= this.rightBound) {
@@ -91,17 +91,17 @@ export class Player {
             this.y = this.topBound;
         }
 
-        const dX = this.mouseX - this.x;
-        const dY = (this.mouseY - this.y);
-        const dZ = Math.sqrt(dX ** 2 + dY ** 2);
+        // const dX = this.mouseX - this.x;
+        // const dY = (this.mouseY - this.y);
+        // const dZ = Math.sqrt(dX ** 2 + dY ** 2);
 
-        const xRad = dX / dZ;
-        const yRad = dY / dZ;
-        const moveAngleRad = Math.atan2(yRad, xRad);
-        const spriteAngleRad = moveAngleRad + Math.PI / 2;
-        const spriteAngleDeg = spriteAngleRad * (180 / Math.PI);
+        // const xRad = dX / dZ;
+        // const yRad = dY / dZ;
+        // const moveAngleRad = Math.atan2(yRad, xRad);
+        // const spriteAngleRad = moveAngleRad + Math.PI / 2;
+        // const spriteAngleDeg = spriteAngleRad * (180 / Math.PI);
 
-        this.el.style.transform = `rotate(${spriteAngleDeg}deg)`;
+        this.el.style.transform = `rotate(${360 - this.weapon.currentAngle + 90}deg)`;
         // this.weapon.el.style.transform = `rotate(${spriteAngleDeg}deg)`;
 
         this.weapon.update(deltaTime);
