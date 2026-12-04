@@ -53,8 +53,8 @@ export class Enemy {
             this.y = 0 - this.height;
         }
 
-        // this.y = 281;
-        // this.x = 226;
+        this.y = 481;
+        this.x = 326;
 
         let el = document.createElement("div");
         el.id = "enemy";
@@ -95,8 +95,8 @@ export class Enemy {
         const xRad = dX / dZ;
         const yRad = dY / dZ;
 
-        this.x += xRad * deltaTime * this.speed;
-        this.y += yRad * deltaTime * this.speed;
+        // this.x += xRad * deltaTime * this.speed;
+        // this.y += yRad * deltaTime * this.speed;
     }
 
     draw() {
