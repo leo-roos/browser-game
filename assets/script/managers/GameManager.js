@@ -4,6 +4,7 @@ import { CollisionManager } from "./CollisionManager.js";
 import { EnemyManager } from "./EnemyManager.js";
 import { LoseManager } from "./LoseManager.js";
 import { ScoreManager } from "./ScoreManager.js";
+import { UpgradesManager } from "./UpgradesManager.js";
 export class GameManager {
     constructor(targetEl) {
         this.input = new InputManager(targetEl);
@@ -21,9 +22,10 @@ export class GameManager {
         this.#init();
 
         this.scoreManager = new ScoreManager(targetEl);
-        this.player = new Player(targetEl, this.input, this.bottomBound, this.rightBound, this);
+        this.player = new Player(targetEl, this, this.input, this.bottomBound, this.rightBound, this);
         this.enemyManager = new EnemyManager(targetEl, this.player, this.scoreManager, this.bottomBound, this.rightBound);
         this.collisionManager = new CollisionManager(targetEl, this.player, this.enemyManager, this.bottomBound, this.rightBound);
+        this.upgradesManager = new UpgradesManager(targetEl, this);
         this.updateBound(this.bottomBound, this.rightBound);
 
         this.scoreManager.enemyManager = this.enemyManager;
@@ -34,9 +36,9 @@ export class GameManager {
         this.start();
     }
 
-    die() {
+    die(killer) {
         this.isRunning = false;
-
+        this.loseManager.die(killer);
     }
 
     start() {
@@ -69,6 +71,7 @@ export class GameManager {
     }
 
     update(deltaTime) {
+        this.upgradesManager.update(deltaTime);
         this.scoreManager.update(deltaTime);
         this.player.update(deltaTime);
         this.enemyManager.update(deltaTime);
@@ -76,6 +79,7 @@ export class GameManager {
     }
 
     draw() {
+        this.upgradesManager.draw();
         this.scoreManager.draw();
         this.player.draw();
         this.enemyManager.draw();

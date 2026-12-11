@@ -29,7 +29,7 @@ export class CollisionManager {
     checkCollision() {
         for (let x = this.enemyManager.enemies.length - 1; x >= 0; x--) {
             if (this.isCollsion(this.player, this.enemyManager.enemies[x])) {
-                this.player.die();
+                // this.player.die(this.enemyManager.enemies[x]);
             }
             // if ((this.enemyManager.enemies[x].y + this.enemyManager.enemies[x].width) > this.bottomBound) {
             //     this.enemyManager.enemies[x].kill();

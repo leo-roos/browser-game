@@ -1,12 +1,14 @@
+import { Inventory } from "./inventory.js";
 import { Weapon } from "./weapon.js";
 
 export class Player {
-    constructor(targetEl, input, bottomBound, rightBound, gameManager) {
+    constructor(targetEl, game, input, bottomBound, rightBound, gameManager) {
         this.targetEl = targetEl;
+        this.game = game;
         this.input = input;
         this.x = window.innerWidth / 2;
         this.y = window.innerHeight - 200;
-        this.width = 75;
+        this.width = 100;
         this.height = 100;
         this.leftBound = 0;
         this.rightBound = rightBound - this.width;
@@ -22,6 +24,7 @@ export class Player {
         this.el = this.#init();
         this.alive = true;
         this.weapon = new Weapon(targetEl, this);
+        this.inventory = new Inventory(targetEl, this)
     }
 
     updateBound(bottomBound, rightBound) {
@@ -47,10 +50,10 @@ export class Player {
         return el;
     }
 
-    die() {
+    die(killer) {
         this.alive = false;
         this.el.setAttribute("id", "dead");
-        this.gameManager.die();
+        this.gameManager.die(killer);
     }
 
     update(deltaTime) {
@@ -67,7 +70,13 @@ export class Player {
         if (this.input.keys.ArrowDown || this.input.keys.s) {
             this.y += deltaTime * this.speed * this.verticalSpeed;
         }
+
         if ((this.input.keys[" "] || this.input.keys["f"] || this.input.keys["leftclick"]) && this.weapon.shootTimer > this.weapon.shootCooldown) {
+            const multipliers = this.game.upgradesManager.getMultipliers();
+            console.log(multipliers);
+            this.weapon.shootCooldown = 0.3 * multipliers.weaponShootSpeed;
+            console.log(this.weapon.shootCooldown)
+
             // const dX = this.mouseX - this.weapon.x;
             // const dY = -(this.mouseY - this.weapon.y);
             // const dZ = Math.sqrt(dX ** 2 + dY ** 2);

@@ -1,10 +1,18 @@
 import { GameManager } from "./managers/GameManager.js";
 
-
 let game;
+
+function newGame(gameDiv) {
+    if (game) game.isRunning = false;
+    gameDiv.innerHTML = "";
+    game = new GameManager(gameDiv);
+    game.restart = () => {
+        window.location.reload();
+    }
+}
 document.addEventListener("DOMContentLoaded", function () {
     let gameDiv = document.getElementById("game");
-    game = new GameManager(gameDiv);
+    newGame(gameDiv);
 });
 
 window.addEventListener("resize", function() {

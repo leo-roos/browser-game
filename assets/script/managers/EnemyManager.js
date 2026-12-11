@@ -50,10 +50,11 @@ export class EnemyManager {
         for (let x = this.enemies.length - 1; x >= 0; x--) {
             this.enemies[x].update(deltaTime);
             if (this.enemies[x].health <= 0) {
-                this.enemies.splice(x, 1);
-
                 this.addKill();
+                this.player.inventory.addKill(this.enemies[x].isBoss);
                 this.scoreManager.addKill();
+
+                this.enemies.splice(x, 1);
             }
         }
     }

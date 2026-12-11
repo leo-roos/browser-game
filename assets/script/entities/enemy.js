@@ -75,6 +75,10 @@ export class Enemy {
             this.el.remove();
         }
     }
+    
+    remove() {
+        this.el.remove();
+    }
 
     update(deltaTime) {
         const distancePlayer = Math.hypot(this.x - this.player.x, this.y - this.player.y);
